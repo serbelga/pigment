@@ -1,19 +1,22 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.composeCompiler)
-    alias(libs.plugins.jetbrains.compose)
-    id("dev.sergiobelda.pigment-spotless")
+    alias(deps.plugins.android.application)
+    alias(deps.plugins.jetbrains.kotlin.composeCompiler)
+    alias(deps.plugins.jetbrains.compose)
 }
 
 android {
     namespace = "dev.sergiobelda.pigment.catalog.android"
 
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(deps.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.sergiobelda.pigment.catalog"
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
+        minSdk = deps.versions.android.minSdk.get().toInt()
+        targetSdk = deps.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
 
@@ -31,8 +34,8 @@ android {
 dependencies {
     implementation(projects.catalog.shared)
 
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.coreKtx)
-    implementation(libs.androidx.lifecycle.runtimeKtx)
+    implementation(deps.androidx.activityCompose)
+    implementation(deps.androidx.appcompat)
+    implementation(deps.androidx.core.ktx)
+    implementation(deps.androidx.lifecycle.runtimeKtx)
 }

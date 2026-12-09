@@ -57,7 +57,6 @@ import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.sergiobelda.pigment.colorpicker.ColorPicker.FlowRow
 import dev.sergiobelda.pigment.resources.Res
 import dev.sergiobelda.pigment.resources.color_off
 import dev.sergiobelda.pigment.resources.ic_check_24px
