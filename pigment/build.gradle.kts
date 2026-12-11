@@ -2,23 +2,26 @@ import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.android.kotlinMultiplatformLibrary)
-    alias(libs.plugins.jetbrains.compose)
-    alias(libs.plugins.jetbrains.dokka)
-    alias(libs.plugins.jetbrains.kotlin.composeCompiler)
-    alias(libs.plugins.jetbrains.kotlin.multiplatform)
+    alias(deps.plugins.android.kotlinMultiplatformLibrary)
+    alias(deps.plugins.jetbrains.compose)
+    alias(deps.plugins.jetbrains.dokka)
+    alias(deps.plugins.jetbrains.kotlin.composeCompiler)
+    alias(deps.plugins.jetbrains.kotlin.multiplatform)
     alias(libs.plugins.vanniktechMavenPublish)
-    id("dev.sergiobelda.pigment-spotless")
 }
 
 group = "dev.sergiobelda.pigment"
 version = libs.versions.pigment.get()
 
 kotlin {
-    androidLibrary {
+    android {
         namespace = "dev.sergiobelda.pigment"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
-        minSdk = libs.versions.android.minSdk.get().toInt()
+        compileSdk {
+            version = release(deps.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = 1
+            }
+        }
+        minSdk = deps.versions.android.minSdk.get().toInt()
 
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
@@ -38,9 +41,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.jetbrains.compose.components.resources)
-            implementation(libs.jetbrains.compose.material3)
-            implementation(libs.jetbrains.compose.ui)
+            implementation(deps.jetbrains.compose.componentsResources)
+            implementation(deps.jetbrains.compose.material3)
+            implementation(deps.jetbrains.compose.ui)
         }
     }
 }

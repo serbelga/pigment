@@ -1,8 +1,7 @@
 plugins {
     kotlin("multiplatform")
-    alias(libs.plugins.jetbrains.kotlin.composeCompiler)
-    alias(libs.plugins.jetbrains.compose)
-    id("dev.sergiobelda.pigment-spotless")
+    alias(deps.plugins.jetbrains.kotlin.composeCompiler)
+    alias(deps.plugins.jetbrains.compose)
 }
 
 kotlin {
